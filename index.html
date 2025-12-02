@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Vijay Diwas 🇮🇳</title>
+    <!-- Importing Bold Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS STYLING --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 100%); /* Sky Background */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* To keep planes inside */
+            position: relative;
+        }
+
+        /* --- PLANE ANIMATION CONTAINER --- */
+        .sky-scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Allows clicking through planes */
+            z-index: 1;
+        }
+
+        .jet-formation {
+            position: absolute;
+            bottom: -300px; /* Start below screen */
+            display: flex;
+            justify-content: center;
+            gap: 40px; /* Distance between planes */
+            width: 100%;
+            animation: flyOver 4s ease-out forwards;
+        }
+
+        .jet-wrapper {
+            position: relative;
+            width: 80px; /* Size of plane */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* SVG Plane Icon */
+        .jet-icon {
+            width: 100%;
+            height: auto;
+            fill: #333;
+            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.5));
+            z-index: 2;
+        }
+
+        /* Smoke Trails */
+        .smoke {
+            width: 15px;
+            height: 0; /* Grows during animation */
+            margin-top: -10px;
+            z-index: 1;
+            opacity: 0.8;
+            border-radius: 0 0 10px 10px;
+            animation: smokeGrow 4s ease-out forwards;
+        }
+
+        /* Tricolor Smoke Colors */
+        .smoke-saffron { background: linear-gradient(to bottom, #FF9933, transparent); box-shadow: 0 0 20px #FF9933; }
+        .smoke-white { background: linear-gradient(to bottom, #FFFFFF, transparent); box-shadow: 0 0 20px #FFFFFF; }
+        .smoke-green { background: linear-gradient(to bottom, #138808, transparent); box-shadow: 0 0 20px #138808; }
+
+        /* Animation Keyframes */
+        @keyframes flyOver {
+            0% { bottom: -300px; transform: scale(0.5); }
+            100% { bottom: 120%; transform: scale(1.5); } /* Flies off top */
+        }
+
+        @keyframes smokeGrow {
+            0% { height: 0; }
+            100% { height: 150vh; } /* Smoke creates long trail */
+        }
+
+        /* --- MAIN CARD --- */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px); /* Glass Effect */
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            border: 3px solid #fff;
+            z-index: 10; /* Above planes */
+            position: relative;
+            animation: fadeInCard 1s ease 1s forwards; /* Appears after 1 sec */
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInCard {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Oswald', sans-serif;
+            color: #FF9933;
+            text-transform: uppercase;
+            font-size: 2.2rem;
+            margin: 0;
+            text-shadow: 2px 2px 0px #000080;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: #138808;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 12px;
+            border: 4px solid #000080;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        .wishing-box {
+            background: #fff;
+            padding: 10px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #FF9933;
+            border-right: 5px solid #138808;
+        }
+
+        .sender-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #000080;
+            text-transform: capitalize;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ccc;
+            border-radius: 30px;
+            outline: none;
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 15px;
+            transition: 0.3s;
+        }
+        input[type="text"]:focus {
+            border-color: #FF9933;
+            box-shadow: 0 0 10px rgba(255, 153, 51, 0.3);
+        }
+
+        /* Buttons */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn:active { transform: scale(0.98); }
+
+        .btn-create {
+            background: linear-gradient(90deg, #FF9933, #FF5722);
+            box-shadow: 0 4px 15px rgba(255, 87, 34, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-share-other {
+            background: #000080; /* Navy */
+            box-shadow: 0 4px 15px rgba(0, 0, 128, 0.4);
+        }
+        
+        .btn-new {
+            background: #444;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        .hidden { display: none !important; }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- ANIMATION: Planes and Smoke -->
+    <div class="sky-scene">
+        <div class="jet-formation">
+            <!-- Left Plane (Saffron Smoke) -->
+            <div class="jet-wrapper">
+                <svg class="jet-icon" viewBox="0 0 512 512">
+                    <path d="M495.6,220.3l-64.4-6.4l-79.6-137.9c-7.9-13.6-22.3-22-38-22h-13.8c-12,0-21.7,9.7-21.7,21.7v82.7L92,138.8v-27.1 c0-12-9.7-21.7-21.7-21.7H56.5c-12,0-21.7,9.7-21.7,21.7v83.7L10.3,193C4.2,192.8,0,197.6,0,203.7c0,5.6,4.3,10.2,9.8,10.7 l309.8,26.8l-0.3,76.4L184,337.8v-27.1c0-12-9.7-21.7-21.7-21.7h-13.8c-12,0-21.7,9.7-21.7,21.7v73.2c0,34,31.7,56.6,56.6,56.6 h295.5c18.5,0,33.5-15,33.5-33.5C512.4,242.7,506.7,221.4,495.6,220.3z"/>
+                </svg>
+                <div class="smoke smoke-saffron"></div>
+            </div>
+
+            <!-- Center Plane (White Smoke) -->
+            <div class="jet-wrapper" style="margin-bottom: 50px;"> <!-- Slightly ahead -->
+                <svg class="jet-icon" viewBox="0 0 512 512">
+                    <path d="M495.6,220.3l-64.4-6.4l-79.6-137.9c-7.9-13.6-22.3-22-38-22h-13.8c-12,0-21.7,9.7-21.7,21.7v82.7L92,138.8v-27.1 c0-12-9.7-21.7-21.7-21.7H56.5c-12,0-21.7,9.7-21.7,21.7v83.7L10.3,193C4.2,192.8,0,197.6,0,203.7c0,5.6,4.3,10.2,9.8,10.7 l309.8,26.8l-0.3,76.4L184,337.8v-27.1c0-12-9.7-21.7-21.7-21.7h-13.8c-12,0-21.7,9.7-21.7,21.7v73.2c0,34,31.7,56.6,56.6,56.6 h295.5c18.5,0,33.5-15,33.5-33.5C512.4,242.7,506.7,221.4,495.6,220.3z"/>
+                </svg>
+                <div class="smoke smoke-white"></div>
+            </div>
+
+            <!-- Right Plane (Green Smoke) -->
+            <div class="jet-wrapper">
+                <svg class="jet-icon" viewBox="0 0 512 512">
+                    <path d="M495.6,220.3l-64.4-6.4l-79.6-137.9c-7.9-13.6-22.3-22-38-22h-13.8c-12,0-21.7,9.7-21.7,21.7v82.7L92,138.8v-27.1 c0-12-9.7-21.7-21.7-21.7H56.5c-12,0-21.7,9.7-21.7,21.7v83.7L10.3,193C4.2,192.8,0,197.6,0,203.7c0,5.6,4.3,10.2,9.8,10.7 l309.8,26.8l-0.3,76.4L184,337.8v-27.1c0-12-9.7-21.7-21.7-21.7h-13.8c-12,0-21.7,9.7-21.7,21.7v73.2c0,34,31.7,56.6,56.6,56.6 h295.5c18.5,0,33.5-15,33.5-33.5C512.4,242.7,506.7,221.4,495.6,220.3z"/>
+                </svg>
+                <div class="smoke smoke-green"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="container">
+        <h1>Vijay Diwas</h1>
+        <div class="subtitle">16 December | Saluting Heroes</div>
+        
+        <!-- Image with fallback -->
+        <img src="vijay_diwas.jpg" alt="Vijay Diwas 1971" class="hero-img" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/War_Memorial_of_1971_Indo-Pak_War.JPG/640px-War_Memorial_of_1971_Indo-Pak_War.JPG'">
+
+        <!-- Greeting Area (Shown to receiver) -->
+        <div id="greetingArea" class="hidden">
+            <div class="wishing-box">
+                <span class="sender-name" id="displayName"></span>
+                <p style="margin: 5px 0; color:#555;">is wishing you a very</p>
+                <h2 style="margin:0; color:#FF5722;">Happy Vijay Diwas 🇮🇳</h2>
+            </div>
+            
+            <button onclick="resetPage()" class="btn btn-new">Create Your Own Wish</button>
+        </div>
+
+        <!-- Input Area (Shown to creator) -->
+        <div id="inputArea">
+            <p style="font-size: 0.95rem;">Enter your name to create magic wish:</p>
+            <input type="text" id="userName" placeholder="Your Name..." maxlength="25">
+            <button onclick="generateLink()" class="btn btn-create">Create Magic Link ✨</button>
+        </div>
+
+        <!-- Share Area -->
+        <div id="shareArea" class="hidden">
+            <p style="color: #138808; font-weight: bold; font-size: 1.1rem;">Your Link is Ready!</p>
+            
+            <!-- WhatsApp Button (Unchanged logic) -->
+            <a id="whatsappBtn" href="#" class="btn btn-whatsapp" target="_blank">
+                <!-- SVG Icon for WhatsApp -->
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.029.562 1.707.872 2.806.872 3.182 0 5.769-2.587 5.769-5.766.001-3.181-2.584-5.768-5.769-5.768zm9.438 5.766c0-5.188-4.22-9.409-9.409-9.409-5.189 0-9.41 4.221-9.41 9.409 0 2.052.656 3.824 1.772 5.289l-1.912 6.974 7.155-1.876c1.391.758 2.863 1.157 4.395 1.157 5.188 0 9.41-4.221 9.41-9.409v-2.135z"/></svg>
+                Share on WhatsApp
+            </a>
+
+            <!-- Other Apps Share Button -->
+            <button onclick="shareOnOtherApps()" class="btn btn-share-other">
+                Share on Other Apps 🚀
+            </button>
+        </div>
+
+        <div class="footer">
+            Jai Hind | Jai Bharat
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC ---
+        let finalUrl = "";
+        let shareMessage = "";
+
+        // 1. Check URL for Name Parameter
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const senderName = urlParams.get('name');
+
+            if (senderName) {
+                document.getElementById('inputArea').classList.add('hidden');
+                document.getElementById('greetingArea').classList.remove('hidden');
+                document.getElementById('displayName').innerText = decodeURIComponent(senderName);
+                document.title = senderName + " sent a wish!";
+            }
+        };
+
+        // 2. Generate Link Function
+        function generateLink() {
+            const nameInput = document.getElementById('userName').value.trim();
+            
+            if (nameInput === "") {
+                alert("Please write your name first!");
+                return;
+            }
+
+            const currentUrl = window.location.origin + window.location.pathname;
+            finalUrl = `${currentUrl}?name=${encodeURIComponent(nameInput)}`;
+
+            // Create Message
+            shareMessage = `*${nameInput}* sent you a special surprise for Vijay Diwas! 🇮🇳\n\nSee the magic here:\n👇👇👇\n${finalUrl}`;
+
+            // UI Changes
+            document.getElementById('inputArea').classList.add('hidden');
+            document.getElementById('shareArea').classList.remove('hidden');
+
+            // Setup WhatsApp Link
+            const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+            const waUrl = isMobile 
+                ? `whatsapp://send?text=${encodeURIComponent(shareMessage)}`
+                : `https://web.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
+            
+            document.getElementById('whatsappBtn').href = waUrl;
+        }
+
+        // 3. Share on Other Apps (Web Share API)
+        function shareOnOtherApps() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Happy Vijay Diwas',
+                    text: shareMessage,
+                    url: finalUrl
+                })
+                .then(() => console.log('Shared successfully'))
+                .catch((error) => console.log('Error sharing:', error));
+            } else {
+                // Fallback for desktop browsers that don't support Share API
+                alert("Your browser doesn't support direct sharing.\n\nCopy this link manually:\n" + finalUrl);
+            }
+        }
+
+        function resetPage() {
+            window.location.href = window.location.origin + window.location.pathname;
+        }
+    </script>
+</body>
+</html>
+<!-- ✅ FIXED BOTTOM AD - ALWAYS AT BOTTOM -->
+<div style="
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 9999;
+">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : '9182ebe9365d8695abafab15a1387acb',
+        'format' : 'iframe',
+        'height' : 50,
+        'width' : 320,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" 
+        src="//www.highperformanceformat.com/9182ebe9365d8695abafab15a1387acb/invoke.js">
+    </script>
+</div>
